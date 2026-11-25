@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Uplift Project</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--green:#5aab52;--yellow:#fdc916;--dark:#21212e;--text:#1a1a1a;--grey:#585a63}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Jost',sans-serif;color:var(--text);font-weight:300;line-height:1.6;background:#fff}
+img{max-width:100%;display:block}
+a{color:inherit;text-decoration:none}
+ul{list-style:none}
+.container{max-width:1240px;margin:0 auto;padding:0 20px}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:10px 18px;border-radius:5px;font-weight:500;font-size:16px;border:0;cursor:pointer;font-family:inherit}
+.btn-green{background:var(--green);color:#fff}
+.btn-yellow{background:var(--yellow);color:var(--text);padding:10px 14px;font-size:15px}
+.eyebrow{color:var(--green);text-transform:uppercase;font-size:18px;font-weight:400}
+h2.title{font-size:36px;line-height:1.5;font-weight:500;margin-bottom:20px}
+
+/* top bar */
+.topbar{background:#1f2030;color:#fff;font-size:15px}
+.topbar .container{display:flex;justify-content:space-between;align-items:center;height:40px}
+.topbar b{font-weight:500;font-size:18px;margin-left:8px}
+.socials{display:flex;gap:8px}
+.socials a{width:24px;height:24px;border:1px solid #fff;border-radius:50%;display:grid;place-items:center;font-size:11px;font-weight:600}
+
+/* nav */
+.nav{background:#fff;position:relative;z-index:10}
+.nav .container{display:flex;align-items:center;justify-content:space-between;height:70px}
+.nav img.logo{height:50px}
+.nav ul{display:flex;gap:50px;font-size:18px;font-weight:400}
+.nav ul a.active{color:var(--green)}
+
+/* hero */
+.hero{background:url('hp2-slider-1%201.png') center/cover no-repeat,#111;color:#fff;min-height:700px;position:relative}
+.hero .container{display:grid;grid-template-columns:1.1fr .9fr;align-items:center;min-height:700px;gap:30px;padding-bottom:90px}
+.hero h1{font-size:44px;line-height:1.5;font-weight:500;margin-bottom:20px}
+.hero h1 .y{color:var(--yellow)}.hero h1 .g{color:var(--green)}
+.hero p{max-width:450px;font-size:18px;margin-bottom:30px;color:#eee}
+.hero-img{position:relative;justify-self:end;width:450px;max-width:100%}
+.hero-img .frame{border:1px solid var(--yellow);border-radius:230px 230px 0 0;padding:8px 8px 8px}
+.hero-img img{width:100%}
+.badge{position:absolute;left:-52px;top:45%;width:100px;height:100px;border-radius:50%;background:var(--yellow);color:#333;display:grid;place-items:center;font-size:13px;font-weight:500;text-align:center}
+
+/* stats */
+.stats{margin-top:-110px;position:relative;z-index:5}
+.stats .grid{display:grid;grid-template-columns:repeat(4,1fr);align-items:center}
+.stat{background:var(--green);color:#fff;text-align:center;padding:28px 10px 22px;border-right:1px solid rgba(255,255,255,.5)}
+.stat img{height:28px;margin:0 auto 4px}
+.stat b{display:block;font-size:40px;font-weight:600;line-height:1.2}
+.stat span{font-size:22px;font-weight:300}
+.stat.white{background:#fff;color:#393939;padding:36px 10px 30px;box-shadow:0 6px 18px rgba(0,0,0,.15);border:0}
+.stat.white img{filter:brightness(0) opacity(.75)}
+
+/* about */
+.about{padding:80px 0 60px}
+.about .container{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center}
+.about p{text-align:justify;font-size:18px;margin-bottom:20px}
+.checks li{display:flex;gap:12px;align-items:center;font-size:18px;margin-bottom:14px}
+.checks img{width:18px;height:18px}
+
+/* programs */
+.programs{background:#f5f5f5;padding:80px 0}
+.programs .container{display:grid;grid-template-columns:.85fr 1.15fr;gap:50px;align-items:start}
+.programs p{text-align:justify;font-size:18px;margin-bottom:30px}
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.card{background:#fff;border-radius:8px;padding:5px 5px 30px;box-shadow:0 10px 15px -8px rgba(0,0,0,.15)}
+.card img{border-radius:8px;width:100%;height:233px;object-fit:cover}
+.card h4{font-size:19px;font-weight:500;margin:10px 8px 8px}
+.card p{font-size:16px;line-height:1.5;margin:0 10px;text-align:justify}
+
+/* cta */
+.cta{background:var(--grey);color:#fff;text-align:center;padding:50px 20px 70px}
+.cta h5{font-size:26px;font-weight:400;margin-bottom:12px}
+.cta h3{font-size:38px;font-weight:400;margin-bottom:40px}
+.cta h3 .y{color:var(--yellow)}
+.sub{display:flex;max-width:510px;margin:0 auto;background:#fff;border:2px solid #fff}
+.sub input{flex:1;border:0;padding:0 16px;font:300 16px 'Jost',sans-serif;outline:0;min-width:0}
+.sub .btn{border-radius:0;height:46px}
+
+/* testimonials */
+.testi{padding:60px 0 80px}
+.testi .container{display:grid;grid-template-columns:1fr 1.1fr;gap:50px}
+.testi .left img{width:100%;max-width:490px;margin-top:20px}
+.slides{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:20px}
+.t-card{border:1px solid #e6e6e6;border-radius:8px;padding:24px 22px 20px;box-shadow:0 10px 15px -8px rgba(0,0,0,.15);background:#fff}
+.t-card h4{color:var(--green);font-size:22px;font-weight:500;margin-bottom:18px}
+.t-card p{font-size:16px;line-height:1.55;text-align:justify;margin-bottom:22px}
+.person{display:flex;gap:10px;align-items:center}
+.person img{width:50px;height:50px;border-radius:50%}
+.person b{display:block;font-weight:500;font-size:17px;line-height:1.2}
+.person small{font-size:14px}
+.dots{display:flex;gap:4px;justify-content:center;margin-top:20px}
+.dots i{width:7px;height:7px;border-radius:50%;background:#b9ddb5;cursor:pointer}
+.dots i.on{background:var(--green)}
+
+/* footer */
+footer{background:var(--dark);color:#fff;padding:50px 0 0}
+.f-grid{display:grid;grid-template-columns:1.3fr .7fr 1fr;gap:50px}
+.f-grid img.logo{height:55px;margin-bottom:20px}
+.f-grid p{font-size:16px;text-align:justify;color:#ddd}
+.f-grid h4{font-size:20px;font-weight:500;margin-bottom:22px}
+.f-grid .socials{margin-top:24px}
+.links li{display:flex;gap:10px;align-items:center;margin-bottom:14px;font-size:16px}
+.links img{width:16px;height:16px}
+footer .sub{max-width:none;margin-top:24px}
+.copy{border-top:1px solid #4a4a58;margin-top:50px;padding:14px 0;display:flex;justify-content:space-between;font-size:15px;color:#ddd}
+.copy div{display:flex;gap:28px}
+
+@media(max-width:900px){
+ .hero .container,.about .container,.programs .container,.testi .container,.f-grid{grid-template-columns:1fr}
+ .hero-img{justify-self:center;margin-left:30px}
+ .stats .grid{grid-template-columns:1fr 1fr}
+ .nav ul{display:none}
+ .cards,.slides{grid-template-columns:1fr}
+ .hero h1{font-size:34px}
+ .copy{flex-direction:column;gap:8px}
+}
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="container">
+    <div>Have any question? &nbsp;&#9990; <b>(+1) 234 6789 435</b></div>
+    <div class="socials"><a href="#">&#9654;</a><a href="#">t</a><a href="#">f</a><a href="#">in</a></div>
+  </div>
+</div>
+
+<header class="nav">
+  <div class="container">
+    <a href="#"><img class="logo" src="da%201.png" alt="The Uplift Project"></a>
+    <ul>
+      <li><a class="active" href="#">Home</a></li>
+      <li><a href="#about">About Us</a></li>
+      <li><a href="#programs">Programs</a></li>
+      <li><a href="#contact">Contact Us</a></li>
+    </ul>
+    <a class="btn btn-green" href="#"><img src="Vector.svg" alt="" width="17" height="15"> Donate Us</a>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="container">
+    <div>
+      <h1>We Are <span class="y">Non-Profit</span> Organization Provide Help To <span class="g">Homeless</span> People!</h1>
+      <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Etiam ut sem vel augue faucibus pulvinar. Vestibulum vitae dignissim nulla. Donec aliquet pretium vulputate. Etiam turpis libero.</p>
+      <a class="btn btn-green" href="#"><img src="Vector.svg" alt="" width="17" height="15"> Donate Us</a>
+    </div>
+    <div class="hero-img">
+      <div class="frame"><img src="Rectangle%206.png" alt="Children holding a globe"></div>
+      <div class="badge">Happy Peoples</div>
+    </div>
+  </div>
+</section>
+
+<section class="stats">
+  <div class="container">
+    <div class="grid">
+      <div class="stat"><img src="helping-hands-icon%201.svg" alt=""><b>22K</b><span>Give Donation</span></div>
+      <div class="stat"><img src="badge-pass-icon%201.svg" alt=""><b>152K</b><span>Become Volunteer</span></div>
+      <div class="stat white"><img src="money-donate-box-icon%201.svg" alt=""><b>21M</b><span>Quick Fundraise</span></div>
+      <div class="stat"><img src="hands-up-icon%201.svg" alt=""><b>12K</b><span>Raise Hands</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="about" id="about">
+  <div class="container">
+    <div><img src="Group%204.png" alt="Children raising hands"></div>
+    <div>
+      <div class="eyebrow">About Us</div>
+      <h2 class="title">We are Taking Small Steps to Make Earth Better Planet</h2>
+      <p>Donec a justo imperdiet, condimentum est interdum, laoreet dui. Nulla facilisi. Vestibulum a faucibus eros, ac ultrices lectus. Suspendisse aliquet suscipit leo sed hendrerit. Nam pretium, mauris sit amet blandit commodo, odio est eleifend sem, id ullamcorper enim mauris a dui. In vehicula fermentum lacus, et pretium mi eleifend a.</p>
+      <ul class="checks">
+        <li><img src="check_circle_FILL0_wght300_GRAD0_opsz24%205.png" alt="">Maecenas condimentum elit non lorem auctor bibendum.</li>
+        <li><img src="check_circle_FILL0_wght300_GRAD0_opsz24%205.png" alt="">Orci varius natoque penatibus et magnis dis parturient montes</li>
+        <li><img src="check_circle_FILL0_wght300_GRAD0_opsz24%205.png" alt="">Morbi vulputate tempor suscipit. Aliquam erat volutpat.</li>
+        <li><img src="check_circle_FILL0_wght300_GRAD0_opsz24%205.png" alt="">Quisque iaculis libero non magna vulputate, vitae aliquam</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="programs" id="programs">
+  <div class="container">
+    <div>
+      <div class="eyebrow">Programs</div>
+      <h2 class="title">Only by Helping Each Other We Can Make World Better</h2>
+      <p>Pellentesque lobortis maximus dignissim. Praesent quis ornare neque. Vestibulum ante ipsum primis in faucibus orci luctus et ultrices posuere cubilia curae; In sit amet tempus sem, ac ultrices ex. Nunc pulvinar ullamcorper leo id interdum. Curabitur elit diam, mattis ac mauris in, dignissim aliquam odio. Aenean blandit, nulla vitae mattis fermentum.</p>
+      <a class="btn btn-yellow" href="#">&rsaquo; Learn More</a>
+    </div>
+    <div class="cards">
+      <div class="card">
+        <img src="Rectangle%2016.png" alt="Volunteers">
+        <h4>Together we can make a difference.</h4>
+        <p>Fusce nec ipsum ullamcorper, vestibulum orci sed, rutrum elit. Nam turpis risus, imperdiet a ipsum quis, mattis euismod lacus. Curabitur sed dui blandit lorem pellentesque scelerisque. Etiam lobortis faucibus varius.</p>
+      </div>
+      <div class="card">
+        <img src="Rectangle%2018.png" alt="Ants building a bridge">
+        <h4>Your Donation Can Change the World</h4>
+        <p>Vivamus ac mauris eu velit scelerisque mattis. Ut id diam ut ipsum venenatis faucibus tincidunt at felis. Phasellus iaculis, ante nec elementum tristique, sem metus efficitur arcu, tincidunt scelerisque dolor lacus in turpis.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="cta" id="contact">
+  <h5>Give a Hand to Help</h5>
+  <h3>The great journey to end poverty for <span class="y">good begins</span> with a child.</h3>
+  <form class="sub" onsubmit="return false">
+    <input type="email" placeholder="Email Address" aria-label="Email Address">
+    <button class="btn btn-green" type="submit"><img src="mail_FILL0_wght400_GRAD0_opsz24%202.png" alt="" width="18" height="18"> Subscribe</button>
+  </form>
+</section>
+
+<section class="testi">
+  <div class="container">
+    <div class="left">
+      <div class="eyebrow">Testimonials</div>
+      <h2 class="title">More People More impact What They Say</h2>
+      <img src="Group%207.png" alt="Tree planet illustration">
+    </div>
+    <div>
+      <div class="slides">
+        <div class="t-card">
+          <h4>Give a Gift for People</h4>
+          <p>Suspendisse maximus lectus quis sodales maximus. Nullam in molestie massa. In sagittis, purus venenatis bibendum consequat, sem mi consectetur tortor, quis vulputate massa eros ac mi. Ut ac metus ac ante imperdiet tempor eu ac tellus. Sed quam eros, pellentesque non consectetur et, porttitor nec justo.</p>
+          <div class="person"><img src="Ellipse%202.png" alt=""><div><b>Michael Wood</b><small>Managing Director</small></div></div>
+        </div>
+        <div class="t-card">
+          <h4>We’re So Much Trusted</h4>
+          <p>Suspendisse maximus lectus quis sodales maximus. Nullam in molestie massa. In sagittis, purus venenatis bibendum consequat, sem mi consectetur tortor, quis vulputate massa eros ac mi. Ut ac metus ac ante imperdiet tempor eu ac tellus. Sed quam eros, pellentesque non consectetur et, porttitor nec justo.</p>
+          <div class="person"><img src="Ellipse%203.png" alt=""><div><b>John Joe</b><small>Assistant Manager</small></div></div>
+        </div>
+      </div>
+      <div class="dots"><i></i><i class="on"></i><i></i></div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    <div class="f-grid">
+      <div>
+        <img class="logo" src="ds%201.png" alt="The Uplift Project">
+        <p>Maecenas condimentum elit non lorem auctor bibendum. Duis nec finibus augue. In porttitor dui nec mi iaculis dapibus. Duis ac arcu porttitor, volutpat felis vel, aliquet justo. Orci varius natoque penatibus et magnis dis parturient montes, nascetur ridiculus mus.</p>
+        <div class="socials"><a href="#">&#9654;</a><a href="#">t</a><a href="#">f</a><a href="#">in</a></div>
+      </div>
+      <div>
+        <h4>Quick Links</h4>
+        <ul class="links">
+          <li><img src="check_circle_FILL0_wght300_GRAD0_opsz24%205.png" alt=""><a href="#about">About Us</a></li>
+          <li><img src="check_circle_FILL0_wght300_GRAD0_opsz24%205.png" alt=""><a href="#programs">Programs</a></li>
+          <li><img src="check_circle_FILL0_wght300_GRAD0_opsz24%205.png" alt=""><a href="#">Gallery</a></li>
+          <li><img src="check_circle_FILL0_wght300_GRAD0_opsz24%205.png" alt=""><a href="#">Donation</a></li>
+          <li><img src="check_circle_FILL0_wght300_GRAD0_opsz24%205.png" alt=""><a href="#contact">Contact Us</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Join With Our Team</h4>
+        <p>Pellentesque lobortis maximus dignissim. Praesent quis ornare neque. Vestibulum ante ipsum primis in faucibus orci luctus et ultrices posuere</p>
+        <form class="sub" onsubmit="return false">
+          <input type="email" placeholder="Email Address" aria-label="Email Address">
+          <button class="btn btn-green" type="submit"><img src="mail_FILL0_wght400_GRAD0_opsz24%202.png" alt="" width="18" height="18" style="filter:brightness(0) invert(1)"> Subscribe</button>
+        </form>
+      </div>
+    </div>
+    <div class="copy">
+      <span>Copyright © 2024 Uplift . All Rights Reserved.</span>
+      <div><a href="#">Privacy Policy</a><a href="#">Terms &amp; Conditions</a></div>
+    </div>
+  </div>
+</footer>
+
+<script>
+document.querySelectorAll('.dots i').forEach(function(d){
+  d.addEventListener('click',function(){
+    document.querySelectorAll('.dots i').forEach(function(x){x.classList.remove('on')});
+    d.classList.add('on');
+  });
+});
+</script>
+</body>
+</html>
