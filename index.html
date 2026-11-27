@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -152,7 +151,7 @@
         .nav {
             background: white;
             position: relative;
-            z-index: 10;
+            z-index: 100;
             box-shadow: 0 2px 12px rgba(0,0,0,0.04);
         }
 
@@ -178,16 +177,42 @@
             font-size: 30px;
         }
 
-        .nav ul {
+        .nav-links {
             display: flex;
             gap: 42px;
             font-size: 18px;
             font-weight: 400;
         }
 
-        .nav ul a:hover,
-        .nav ul a.active {
+        .nav-links a:hover,
+        .nav-links a.active {
             color: var(--green);
+        }
+
+        /* MOBILE HELPLINE */
+
+        .mobile-helpline {
+            display: none;
+        }
+
+        /* MOBILE MENU BUTTON */
+
+        .menu-toggle {
+            display: none;
+            background: var(--green);
+            color: white;
+            border: none;
+            width: 42px;
+            height: 42px;
+            border-radius: 5px;
+            font-size: 21px;
+            cursor: pointer;
+        }
+
+        /* SCROLL TO TOP BUTTON */
+
+        .scroll-top {
+            display: none;
         }
 
         /* HERO SECTION */
@@ -258,21 +283,7 @@
             border-radius: 220px 220px 0 0;
         }
 
-        .badge-circle {
-            position: absolute;
-            left: -52px;
-            top: 45%;
-            width: 100px;
-            height: 100px;
-            border-radius: 50%;
-            background: var(--yellow);
-            color: #333;
-            display: grid;
-            place-items: center;
-            font-size: 13px;
-            font-weight: 500;
-            text-align: center;
-        }
+        /* HAPPY PEOPLE CIRCLE REMOVED */
 
         /* STATISTICS SECTION */
 
@@ -314,8 +325,6 @@
         .stat span {
             font-size: 20px;
         }
-
-        /*hover */
 
         .stat:hover {
             background: white;
@@ -486,7 +495,7 @@
         .slides {
             display: grid;
             grid-template-columns: 1fr 1fr;
-            gap: 10px;
+            gap: 14px;
             margin-top: 20px;
         }
 
@@ -496,6 +505,29 @@
             padding: 24px 22px 20px;
             box-shadow: 0 10px 15px -8px rgba(0,0,0,0.15);
             background: white;
+        }
+
+        /* 3D FLIP ANIMATION */
+
+        .t-card.flip {
+            animation: flipIn 0.6s cubic-bezier(0.22, 0.8, 0.3, 1) both;
+        }
+
+        @keyframes flipIn {
+            from {
+                opacity: 0;
+                transform: perspective(1000px) rotateY(calc(var(--dir, 1) * 90deg));
+            }
+            to {
+                opacity: 1;
+                transform: perspective(1000px) rotateY(0);
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .t-card.flip {
+                animation: none;
+            }
         }
 
         .t-card h4 {
@@ -521,6 +553,7 @@
         .person .avatar {
             width: 50px;
             height: 50px;
+            flex-shrink: 0;
             border-radius: 50%;
             background: #e8f4e6;
             color: var(--green);
@@ -540,25 +573,34 @@
             font-size: 14px;
         }
 
-        .dots {
+        /* TESTIMONIAL ARROWS */
+
+        .review-controls {
             display: flex;
-            gap: 6px;
             justify-content: center;
-            margin-top: 20px;
+            align-items: center;
+            gap: 15px;
+            margin-top: 25px;
         }
 
-        .dots button {
-            width: 8px;
-            height: 8px;
-            border: 0;
+        .review-arrow {
+            width: 44px;
+            height: 44px;
+            border: 1px solid var(--green);
+            background: white;
+            color: var(--green);
             border-radius: 50%;
-            background: #b9ddb5;
+            display: grid;
+            place-items: center;
+            font-size: 18px;
             cursor: pointer;
-            padding: 0;
+            transition: 0.3s;
         }
 
-        .dots button.on {
+        .review-arrow:hover {
             background: var(--green);
+            color: white;
+            transform: translateY(-3px);
         }
 
         /* FOOTER */
@@ -633,6 +675,7 @@
         /* RESPONSIVE DESIGN */
 
         @media (max-width: 900px) {
+
             .hero .container,
             .about .container,
             .programs .container,
@@ -643,20 +686,53 @@
 
             .hero-img {
                 justify-self: center;
-                margin-left: 30px;
+                margin-left: 0;
             }
 
             .stats .grid {
                 grid-template-columns: 1fr 1fr;
             }
 
-            .nav ul {
+            /* Hide desktop navigation */
+
+            .nav-links {
+                display: none;
+                position: absolute;
+                top: 70px;
+                left: 0;
+                width: 100%;
+                background: white;
+                flex-direction: column;
+                gap: 0;
+                padding: 10px 20px 20px;
+                box-shadow: 0 8px 15px rgba(0,0,0,0.1);
+            }
+
+            .nav-links.show {
+                display: flex;
+            }
+
+            .nav-links li {
+                border-bottom: 1px solid #eee;
+            }
+
+            .nav-links a {
+                display: block;
+                padding: 12px 5px;
+            }
+
+            .menu-toggle {
+                display: grid;
+                place-items: center;
+                margin-left: auto;
+            }
+
+            .nav .donate-nav {
                 display: none;
             }
 
-            .cards,
-            .slides {
-                grid-template-columns: 1fr;
+            .cards {
+                grid-template-columns: 1fr 1fr;
             }
 
             .hero h1 {
@@ -669,33 +745,92 @@
             }
         }
 
-        @media (max-width: 520px) {
-            .topbar .container {
-                justify-content: center;
-                flex-wrap: wrap;
-                padding-top: 7px;
-                padding-bottom: 7px;
-            }
+        @media (max-width: 600px) {
 
-            .topbar .socials {
+            /* Hide top bar on mobile */
+            .topbar {
                 display: none;
             }
 
+            /* MOBILE NAVIGATION */
             .nav .container {
-                min-height: 64px;
-            }
-
-            .nav .btn {
-                padding: 9px 12px;
-                font-size: 14px;
+                display: grid;
+                grid-template-columns: 1fr auto;
+                grid-template-rows: auto auto;
+                align-items: center;
+                min-height: auto;
+                padding-top: 9px;
+                padding-bottom: 9px;
+                column-gap: 12px;
+                row-gap: 1px;
             }
 
             .logo {
+                grid-column: 1;
+                grid-row: 1;
+                justify-self: start;
                 font-size: 18px;
             }
 
             .logo i {
                 font-size: 25px;
+            }
+
+            /* HELPLINE BELOW PROJECT NAME */
+            .mobile-helpline {
+                display: block;
+                grid-column: 1;
+                grid-row: 2;
+                color: var(--dark);
+                font-size: 13px;
+                line-height: 1.5;
+                white-space: nowrap;
+            }
+
+            .mobile-helpline i {
+                margin-left: 3px;
+                color: var(--green);
+            }
+
+            .mobile-helpline b {
+                margin-left: 3px;
+                font-weight: 600;
+            }
+
+            .menu-toggle {
+                grid-column: 2;
+                grid-row: 1;
+                margin-left: 0;
+                align-self: center;
+            }
+
+            .nav-links {
+                top: 100%;
+            }
+
+            /* MOBILE SCROLL TO TOP */
+            .scroll-top {
+                display: grid;
+                place-items: center;
+                position: fixed;
+                right: 18px;
+                bottom: 18px;
+                width: 46px;
+                height: 46px;
+                border: none;
+                border-radius: 50%;
+                background: var(--green);
+                color: white;
+                font-size: 20px;
+                cursor: pointer;
+                z-index: 999;
+                box-shadow: 0 4px 12px rgba(0,0,0,0.22);
+                transition: 0.3s;
+            }
+
+            .scroll-top:hover {
+                background: #438d3d;
+                transform: translateY(-3px);
             }
 
             .hero .container {
@@ -711,15 +846,12 @@
                 width: 88%;
             }
 
-            .badge-circle {
-                left: -30px;
-                width: 82px;
-                height: 82px;
-                font-size: 11px;
-            }
-
             .stats {
                 margin-top: -85px;
+            }
+
+            .stat {
+                padding: 22px 8px;
             }
 
             .stat b {
@@ -734,6 +866,21 @@
                 font-size: 29px;
             }
 
+            .about,
+            .programs {
+                padding: 55px 0;
+            }
+
+            .about .container,
+            .programs .container,
+            .testi .container {
+                gap: 30px;
+            }
+
+            .cards {
+                grid-template-columns: 1fr;
+            }
+
             .cta h3 {
                 font-size: 29px;
             }
@@ -746,11 +893,51 @@
                 min-height: 46px;
             }
 
+            .slides {
+                grid-template-columns: 1fr;
+            }
+
+            .t-card {
+                padding: 22px 18px;
+            }
+
+            .review-controls {
+                margin-top: 20px;
+            }
+
             .copy div {
                 flex-wrap: wrap;
                 gap: 12px;
             }
         }
+
+        @media (max-width: 380px) {
+            .hero h1 {
+                font-size: 27px;
+            }
+
+            .stat b {
+                font-size: 26px;
+            }
+
+            .stat span {
+                font-size: 14px;
+            }
+
+            .logo {
+                font-size: 16px;
+            }
+
+            .menu-toggle {
+                width: 38px;
+                height: 38px;
+            }
+
+            .mobile-helpline {
+                font-size: 12px;
+            }
+        }
+
     </style>
 </head>
 
@@ -787,14 +974,31 @@
                 <span>The Uplift Project</span>
             </a>
 
-            <ul>
+            <!-- MOBILE HELPLINE -->
+            <div class="mobile-helpline">
+                Have any question?
+                <i class="fa-solid fa-phone"></i>
+                <b>(+1) 234 6789 435</b>
+            </div>
+
+            <ul class="nav-links" id="navLinks">
                 <li><a class="active" href="#">Home</a></li>
                 <li><a href="#about">About Us</a></li>
                 <li><a href="#programs">Programs</a></li>
                 <li><a href="#contact">Contact Us</a></li>
             </ul>
 
-            <a class="btn btn-green" href="#contact">
+            <!-- MOBILE HAMBURGER MENU -->
+
+            <button class="menu-toggle"
+                    id="menuToggle"
+                    type="button"
+                    aria-label="Open navigation menu"
+                    aria-expanded="false">
+                <i class="fa-solid fa-bars"></i>
+            </button>
+
+            <a class="btn btn-green donate-nav" href="#contact">
                 <i class="fa-solid fa-hand-holding-heart"></i>
                 Donate Us
             </a>
@@ -830,10 +1034,6 @@
             <div class="hero-img">
                 <div class="frame">
                     <img src="images/Banner bg.jpg" alt="Children together">
-                </div>
-
-                <div class="badge-circle">
-                    Happy<br>Peoples
                 </div>
             </div>
 
@@ -1035,10 +1235,12 @@
 
             <div>
 
-                <div class="slides">
+                <!-- REVIEWS WILL BE DISPLAYED HERE -->
 
+                <div class="slides" id="reviewSlides">
+
+                    <!-- REVIEW 1 -->
                     <div class="t-card">
-
                         <h4>Give a Gift for People</h4>
 
                         <p>
@@ -1058,11 +1260,10 @@
                                 <small>Managing Director</small>
                             </div>
                         </div>
-
                     </div>
 
+                    <!-- REVIEW 2 -->
                     <div class="t-card">
-
                         <h4>We're So Much Trusted</h4>
 
                         <p>
@@ -1082,15 +1283,118 @@
                                 <small>Assistant Manager</small>
                             </div>
                         </div>
+                    </div>
 
+                    <!-- REVIEW 3 -->
+                    <div class="t-card">
+                        <h4>A Wonderful Experience</h4>
+
+                        <p>
+                            The team is extremely supportive and dedicated.
+                            Their efforts towards helping people are truly
+                            inspiring. I am happy to be associated with
+                            such a wonderful organization.
+                        </p>
+
+                        <div class="person">
+                            <span class="avatar">
+                                <i class="fa-solid fa-user"></i>
+                            </span>
+
+                            <div>
+                                <b>Sarah Williams</b>
+                                <small>Volunteer</small>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- REVIEW 4 -->
+                    <div class="t-card">
+                        <h4>Making a Real Difference</h4>
+
+                        <p>
+                            I appreciate the dedication and kindness shown
+                            by everyone. Their programs bring hope and
+                            happiness to people who need support.
+                        </p>
+
+                        <div class="person">
+                            <span class="avatar">
+                                <i class="fa-solid fa-user"></i>
+                            </span>
+
+                            <div>
+                                <b>David Martin</b>
+                                <small>Donor</small>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- REVIEW 5 -->
+                    <div class="t-card">
+                        <h4>Happy to Be a Volunteer</h4>
+
+                        <p>
+                            Being a part of this organization has been
+                            an unforgettable experience. It gives me
+                            an opportunity to help others and spread
+                            positivity in the community.
+                        </p>
+
+                        <div class="person">
+                            <span class="avatar">
+                                <i class="fa-solid fa-user"></i>
+                            </span>
+
+                            <div>
+                                <b>Emily Johnson</b>
+                                <small>Community Volunteer</small>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- REVIEW 6 -->
+                    <div class="t-card">
+                        <h4>Every Contribution Matters</h4>
+
+                        <p>
+                            I am impressed by the meaningful work being
+                            done here. Even a small contribution can
+                            create a big impact. Keep up the amazing work!
+                        </p>
+
+                        <div class="person">
+                            <span class="avatar">
+                                <i class="fa-solid fa-user"></i>
+                            </span>
+
+                            <div>
+                                <b>Robert Wilson</b>
+                                <small>Supporter</small>
+                            </div>
+                        </div>
                     </div>
 
                 </div>
 
-                <div class="dots">
-                    <button type="button" aria-label="Slide 1"></button>
-                    <button type="button" class="on" aria-label="Slide 2"></button>
-                    <button type="button" aria-label="Slide 3"></button>
+                <!-- LEFT AND RIGHT ARROWS -->
+
+                <div class="review-controls">
+
+                    <button class="review-arrow"
+                            id="prevReview"
+                            type="button"
+                            aria-label="Previous reviews">
+                        <i class="fa-solid fa-arrow-left"></i>
+                    </button>
+
+                    <button class="review-arrow"
+                            id="nextReview"
+                            type="button"
+                            aria-label="Next reviews">
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </button>
+
                 </div>
 
             </div>
@@ -1216,22 +1520,210 @@
         </div>
     </footer>
 
+    <!-- SCROLL TO TOP BUTTON -->
+
+    <button class="scroll-top"
+            id="scrollTopBtn"
+            type="button"
+            aria-label="Scroll to top"
+            title="Scroll to top">
+        <i class="fa-solid fa-arrow-up"></i>
+    </button>
+
     <!-- JAVASCRIPT -->
 
     <script>
-        document.querySelectorAll('.dots button').forEach(function(dot) {
 
-            dot.addEventListener('click', function() {
+        /* MOBILE HAMBURGER MENU */
 
-                document.querySelectorAll('.dots button').forEach(function(item) {
-                    item.classList.remove('on');
-                });
+        const menuToggle = document.getElementById("menuToggle");
+        const navLinks = document.getElementById("navLinks");
 
-                dot.classList.add('on');
+        menuToggle.addEventListener("click", function() {
+
+            navLinks.classList.toggle("show");
+
+            const isOpen = navLinks.classList.contains("show");
+
+            menuToggle.innerHTML = isOpen
+                ? '<i class="fa-solid fa-xmark"></i>'
+                : '<i class="fa-solid fa-bars"></i>';
+
+            menuToggle.setAttribute("aria-expanded", isOpen);
+
+        });
+
+        /* CLOSE MENU AFTER CLICKING A LINK */
+
+        document.querySelectorAll(".nav-links a").forEach(function(link) {
+
+            link.addEventListener("click", function() {
+
+                navLinks.classList.remove("show");
+
+                menuToggle.innerHTML = '<i class="fa-solid fa-bars"></i>';
+
+                menuToggle.setAttribute("aria-expanded", "false");
 
             });
 
         });
+
+        /* SCROLL TO TOP */
+
+        const scrollTopBtn = document.getElementById("scrollTopBtn");
+
+        scrollTopBtn.addEventListener("click", function() {
+
+            window.scrollTo({
+                top: 0,
+                behavior: "smooth"
+            });
+
+        });
+
+        /* TESTIMONIAL SLIDER */
+
+        const reviews = [
+            {
+                title: "Give a Gift for People",
+                description: "Suspendisse maximus lectus quis sodales maximus. Nullam in molestie massa. In sagittis, purus venenatis bibendum consequat, sem mi consectetur tortor, quis vulputate massa eros ac mi.",
+                name: "Michael Wood",
+                role: "Managing Director"
+            },
+            {
+                title: "We're So Much Trusted",
+                description: "Suspendisse maximus lectus quis sodales maximus. Nullam in molestie massa. In sagittis, purus venenatis bibendum consequat, sem mi consectetur tortor, quis vulputate massa eros ac mi.",
+                name: "John Joe",
+                role: "Assistant Manager"
+            },
+            {
+                title: "A Wonderful Experience",
+                description: "The team is extremely supportive and dedicated. Their efforts towards helping people are truly inspiring. I am happy to be associated with such a wonderful organization.",
+                name: "Sarah Williams",
+                role: "Volunteer"
+            },
+            {
+                title: "Making a Real Difference",
+                description: "I appreciate the dedication and kindness shown by everyone. Their programs bring hope and happiness to people who need support.",
+                name: "David Martin",
+                role: "Donor"
+            },
+            {
+                title: "Happy to Be a Volunteer",
+                description: "Being a part of this organization has been an unforgettable experience. It gives me an opportunity to help others and spread positivity in the community.",
+                name: "Emily Johnson",
+                role: "Community Volunteer"
+            },
+            {
+                title: "Every Contribution Matters",
+                description: "I am impressed by the meaningful work being done here. Even a small contribution can create a big impact. Keep up the amazing work!",
+                name: "Robert Wilson",
+                role: "Supporter"
+            }
+        ];
+
+        const reviewSlides = document.getElementById("reviewSlides");
+        const prevReview = document.getElementById("prevReview");
+        const nextReview = document.getElementById("nextReview");
+
+        let currentReview = 0;
+
+        function getVisibleReviews() {
+            return window.innerWidth <= 600 ? 1 : 2;
+        }
+
+        function displayReviews(direction) {
+
+            const visibleReviews = getVisibleReviews();
+
+            reviewSlides.innerHTML = "";
+
+            for (let i = 0; i < visibleReviews; i++) {
+
+                const reviewIndex = (currentReview + i) % reviews.length;
+                const review = reviews[reviewIndex];
+
+                const reviewCard = document.createElement("div");
+
+                reviewCard.className = "t-card";
+
+                // Flip only when an arrow is clicked
+                if (direction) {
+                    reviewCard.classList.add("flip");
+                    reviewCard.style.setProperty("--dir", direction);
+                }
+
+                reviewCard.innerHTML = `
+                    <h4>${review.title}</h4>
+
+                    <p>${review.description}</p>
+
+                    <div class="person">
+
+                        <span class="avatar">
+                            <i class="fa-solid fa-user"></i>
+                        </span>
+
+                        <div>
+                            <b>${review.name}</b>
+                            <small>${review.role}</small>
+                        </div>
+
+                    </div>
+                `;
+
+                reviewSlides.appendChild(reviewCard);
+            }
+
+        }
+
+        /* NEXT REVIEW */
+
+        nextReview.addEventListener("click", function() {
+
+            currentReview = (currentReview + getVisibleReviews()) % reviews.length;
+
+            displayReviews(1);
+
+        });
+
+        /* PREVIOUS REVIEW */
+
+        prevReview.addEventListener("click", function() {
+
+            currentReview =
+                (currentReview - getVisibleReviews() + reviews.length)
+                % reviews.length;
+
+            displayReviews(-1);
+
+        });
+
+        /* UPDATE REVIEWS ON WINDOW RESIZE */
+
+        let previousVisible = getVisibleReviews();
+
+        window.addEventListener("resize", function() {
+
+            const newVisible = getVisibleReviews();
+
+            if (newVisible !== previousVisible) {
+
+                previousVisible = newVisible;
+
+                currentReview = 0;
+
+                displayReviews();
+
+            }
+
+        });
+
+        /* INITIAL DISPLAY */
+
+        displayReviews();
+
     </script>
 
 </body>
